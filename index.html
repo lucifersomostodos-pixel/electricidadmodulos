@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clases de Electricidad - Hidalgo Hugo</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#020617;color:#e0f2fe;display:flex;min-height:100vh}
+aside{width:300px;background:linear-gradient(180deg,#071633,#020617);border-right:1px solid #0ea5e9;padding:18px}
+.modulo{border:2px solid #164e7a;border-radius:20px;overflow:hidden;margin:0 0 18px}
+.modulo.activo{border-color:#38bdf8;box-shadow:0 0 18px rgba(56,189,248,.7)}
+.modulo img{width:100%;height:auto;display:block;border-radius:20px}
+main{flex:1;padding:30px}h1{text-align:center;color:#fff;text-shadow:0 0 16px #38bdf8;margin:0}.sub{text-align:center;color:#7dd3fc;margin:8px 0 20px}
+.portada{max-width:700px;margin:0 auto 26px;border:2px solid #38bdf8;border-radius:24px;overflow:hidden;box-shadow:0 0 26px rgba(56,189,248,.65)}
+.portada img{width:100%;height:auto;display:block;border-radius:24px}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:950px;margin:auto}
+.card{background:#071633;border:1px solid #0ea5e9;border-radius:20px;padding:30px;box-shadow:0 0 20px rgba(14,165,233,.5);max-width:950px;margin:22px auto}
+.centro{text-align:center}.precio{font-size:38px;color:#38bdf8;font-weight:900;margin:18px 0 0}
+button{background:#0284c7;color:#fff;border:1px solid #38bdf8;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;width:100%;cursor:pointer;margin-top:18px}
+button:disabled{background:#334155;border-color:#475569;color:#94a3b8;cursor:not-allowed}
+.amarillo{background:#facc15;color:#000}
+input[type=password],select{width:100%;padding:14px;border-radius:12px;border:1px solid #38bdf8;background:#020617;color:#fff;font-size:16px;margin:6px 0 14px}
+details{background:#0a1f45;border:1px solid #164e7a;border-radius:14px;padding:16px;margin:12px 0;line-height:1.7}
+details.aprendido{border-color:#22c55e}summary{cursor:pointer;font-weight:bold;color:#7dd3fc;font-size:18px}
+.tilde{display:flex;align-items:center;gap:12px;background:#020617;border:1px solid #164e7a;border-radius:12px;padding:14px;margin-top:16px;cursor:pointer;font-weight:bold}
+.tilde input{width:26px;height:26px;accent-color:#22c55e}
+.portada{position:relative}
+.portada .wa{position:absolute;left:11%;right:11%;bottom:11%;height:14%;border-radius:999px}
+.formula{text-align:center;font-size:22px;color:#facc15;font-weight:900;background:#020617;border-radius:12px;padding:14px;margin:12px 0}
+.clave{background:#020617;border-left:5px solid #facc15;border-radius:10px;padding:14px;margin:12px 0}
+.barra{background:#020617;border:1px solid #164e7a;border-radius:999px;height:22px;overflow:hidden;margin:10px 0}
+.barra div{background:linear-gradient(90deg,#0284c7,#22c55e);height:100%;width:0%;transition:.3s}
+.beneficios{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:950px;margin:22px auto}
+.beneficio{background:#0a1f45;border:1px solid #164e7a;border-radius:16px;padding:18px;text-align:center}
+footer{text-align:center;color:#7dd3fc;border-top:1px solid #164e7a;padding:24px;max-width:950px;margin:auto}
+footer a{color:#facc15;text-decoration:none;font-weight:bold}.oculto{display:none}
+@media(max-width:850px){body{flex-direction:column}aside{width:100%;order:2}main{order:1}.tarjetas,.beneficios{grid-template-columns:1fr}}
+</style></head><body>
+
+<aside>
+<div class="modulo activo"><img src="img/modulo1.jpg" alt="Módulo 1"></div>
+<div class="modulo"><img src="img/modulo2.jpg" alt="Módulo 2"></div>
+<div class="modulo"><img src="img/modulo3.jpg" alt="Módulo 3"></div>
+</aside>
+
+<main>
+<h1>⚡ APRENDÉ UN OFICIO</h1>
+<div class="sub">Clases de Electricidad · Hidalgo Hugo</div>
+
+<div id="inicio">
+<div class="portada">
+  <img src="img/portada.jpg" alt="Clases de Electricidad Online - Hidalgo Hugo">
+  <a class="wa" href="https://wa.me/5492216992027?text=Hola%20Hugo%2C%20quiero%20info%20del%20curso%20de%20electricidad" target="_blank" aria-label="Escribime por WhatsApp"></a>
+</div>
+
+<div class="tarjetas">
+<div class="card centro"><h2>🎥 Curso en Vivo</h2><p>Clases virtuales con el profe.</p><div class="precio">$25.000</div><p>por módulo</p><button onclick="ingresar('En Vivo')">Quiero en vivo</button></div>
+<div class="card centro"><h2>📱 Desde la App</h2><p>Estudiás a tu ritmo.</p><div class="precio">$12.000</div><p>por módulo</p><button onclick="ingresar('Solo App')">Quiero desde la app</button></div>
+</div>
+<div class="beneficios">
+<div class="beneficio">📖<br><b>Apuntes claros</b></div>
+<div class="beneficio">✏️<br><b>Tarea y examen</b></div>
+<div class="beneficio">🏆<br><b>Por módulos</b></div>
+</div></div>
+
+<div class="card centro oculto" id="login" style="max-width:500px">
+<h2 id="loginTitulo">Ingresar</h2><p>Ingresá tu clave de alumno:</p>
+<input id="clave" type="password" placeholder="Tu clave">
+<button onclick="validar()">INGRESAR</button>
+<button onclick="volver()" style="background:#0a1f45">⬅ Volver</button>
+<p id="error" style="color:#f87171"></p></div>
+
+<div class="oculto" id="apunte"><div class="card">
+<h2>📖 APUNTE MÓDULO 1</h2><p><b>Fundamentos de Electricidad - Hidalgo Hugo</b></p>
+<p>Tildá cada tema aprendido. Con los 10 se habilita la tarea.</p>
+<b id="progresoTexto">Temas aprendidos: 0 de 10</b>
+<div class="barra"><div id="progresoBarra"></div></div>
+
+<details open><summary>1. Seguridad eléctrica: el concepto</summary>
+<div class="clave"><b>Todo cable se trata como si tuviera tensión, hasta que comprobás que no tiene.</b></div>
+<p>Cortá desde la térmica, avisá, comprobá con el buscapolo y recién ahí tocás.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>2. Herramientas: el concepto</summary><p>Destornillador aislado protege, pinza pela sin dañar, buscapolo marca fase, multímetro mide todo.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>3. Voltaje, corriente y resistencia</summary><p><b>Voltaje</b> empuja, <b>corriente</b> pasa, <b>resistencia</b> frena.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>4. Ley de Ohm: el concepto</summary>
+<div class="clave"><b>Si empujás más, pasa más. Si frena más, pasa menos.</b></div>
+<div class="formula">V = I x R · I = V / R · R = V / I</div>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>5. Potencia: el concepto</summary>
+<div class="formula">P = V x I · I = P / V</div><p>Plancha 1000W: <b>4,5 amper</b>.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>6. Alterna y continua: el concepto</summary><p>Continua: baterías. Alterna: la casa, 220V y 50Hz.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>7. Fase, neutro y tierra: el concepto</summary>
+<div class="clave"><b>Fase y neutro hacen funcionar, tierra hace que no te mates.</b></div>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>8. Cables y empalmes: el concepto</summary><p>Cable fino se calienta. Empalme flojo: chispas y falso contacto.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>9. Serie y paralelo: el concepto</summary><p>Serie: un solo camino. Paralelo: todos 220V, la casa está en paralelo.</p>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+<details><summary>10. Llave y tomacorriente: el concepto</summary>
+<div class="clave"><b>La llave corta la fase.</b></div>
+<label class="tilde"><input type="checkbox" class="tema" onchange="contar()"> ✅ Ya lo aprendí</label></details>
+
+<button class="amarillo" id="btnTarea" onclick="irATarea()" disabled>🔒 TILDÁ LOS 10 TEMAS</button>
+<button onclick="volver()" style="background:#0a1f45">⬅ Salir</button>
+</div></div>
+
+<div class="oculto" id="tarea"><div class="card">
+<h2>✏️ TAREA MÓDULO 1</h2><p>Necesitás <b>4 de 5</b>.</p>
+<label>1. 220V y 220 ohm, ¿corriente?</label><select id="t1"><option value="">Elegí</option><option>1 amper</option><option>2 amper</option></select>
+<label>2. Estufa 2200W, ¿amper?</label><select id="t2"><option value="">Elegí</option><option>5 amper</option><option>10 amper</option></select>
+<label>3. 2A por 55 ohm, ¿voltaje?</label><select id="t3"><option value="">Elegí</option><option>110V</option><option>220V</option></select>
+<label>4. LED 11W, ¿corriente?</label><select id="t4"><option value="">Elegí</option><option>0,05 amper</option><option>0,5 amper</option></select>
+<label>5. Paralelo 4A + 6A</label><select id="t5"><option value="">Elegí</option><option>6 amper</option><option>10 amper</option></select>
+<button onclick="corregirTarea()">CORREGIR TAREA</button>
+<h3 id="resultadoTarea" class="centro"></h3>
+<button class="amarillo" id="btnExamen" onclick="irAlExamen()" disabled>🔒 APROBÁ LA TAREA</button>
+<button onclick="volverAlApunte()" style="background:#0a1f45">📖 Volver a estudiar</button>
+</div></div>
+
+<div class="oculto" id="examen"><div class="card">
+<h2>📋 EXAMEN MÓDULO 1</h2><p>Aprobás con <b>7 de 10</b>.</p>
+<label>1. Antes de trabajar...</label><select id="p1"><option value="">Elegí</option><option>Cortar la térmica y comprobar</option><option>Bajar la llave y listo</option></select>
+<label>2. ¿Qué mide todo?</label><select id="p2"><option value="">Elegí</option><option>Buscapolo</option><option>Multímetro</option></select>
+<label>3. Resistencia en...</label><select id="p3"><option value="">Elegí</option><option>Amper</option><option>Ohm</option></select>
+<label>4. V=220 R=44</label><select id="p4"><option value="">Elegí</option><option>5 amper</option><option>2 amper</option></select>
+<label>5. Plancha 1000W</label><select id="p5"><option value="">Elegí</option><option>4,5 amper</option><option>10 amper</option></select>
+<label>6. La casa es...</label><select id="p6"><option value="">Elegí</option><option>Continua</option><option>Alterna 220V 50Hz</option></select>
+<label>7. La tierra...</label><select id="p7"><option value="">Elegí</option><option>Que funcione</option><option>Protegerte en una falla</option></select>
+<label>8. Empalme flojo...</label><select id="p8"><option value="">Elegí</option><option>Chispas y calor</option><option>Mejor contacto</option></select>
+<label>9. La casa está en...</label><select id="p9"><option value="">Elegí</option><option>Serie</option><option>Paralelo</option></select>
+<label>10. La llave corta...</label><select id="p10"><option value="">Elegí</option><option>La fase</option><option>El neutro</option></select>
+<button onclick="corregir()">ENTREGAR EXAMEN</button>
+<h3 id="resultado" class="centro"></h3>
+<button onclick="volverAlApunte()" style="background:#0a1f45">📖 Volver a estudiar</button>
+<button onclick="volver()" style="background:#0a1f45">⬅ Salir</button>
+</div></div>
+
+<div class="card centro oculto" id="vivo" style="max-width:700px">
+<h2>🎥 Curso en Vivo</h2><p>✅ Ya ingresaste. Acá va día, horario y link.</p>
+<button onclick="volver()">Salir</button></div>
+
+<footer>&lt;/&gt; Desarrollado por <b>Hidalgo Bogarín, Hugo Orlando</b> |
+🟢 WhatsApp: <a href="https://wa.me/5492216992027">221 6992027</a></footer>
+</main>
+
+<script>
+let modalidad='';let alumno='';
+function ocultarTodo(){['inicio','login','apunte','tarea','examen','vivo'].forEach(id=>document.getElementById(id).classList.add('oculto'))}
+function ingresar(m){modalidad=m;ocultarTodo();login.classList.remove('oculto');loginTitulo.innerText='Ingresar - '+m;error.innerText='';clave.value='';window.scrollTo(0,0)}
+async function validar(){error.innerText='Verificando...';try{const r=await fetch('/.netlify/functions/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave:clave.value.trim(),modalidad})});const d=await r.json();if(d.ok){alumno=d.nombre;ocultarTodo();document.getElementById(modalidad==='En Vivo'?'vivo':'apunte').classList.remove('oculto');window.scrollTo(0,0);alert('Bienvenido '+alumno)}else{error.innerText='Clave incorrecta'}}catch(e){error.innerText='Error de conexión'}}
+function contar(){const t=document.querySelectorAll('.tema');let n=0;const g=[];t.forEach(x=>{g.push(x.checked);if(x.checked)n++;x.closest('details').classList.toggle('aprendido',x.checked)});localStorage.setItem('progresoModulo1',JSON.stringify(g));progresoTexto.innerText='Temas aprendidos: '+n+' de 10';progresoBarra.style.width=(n*10)+'%';btnTarea.disabled=n<10;btnTarea.innerText=n<10?'🔒 TE FALTAN '+(10-n)+' TEMAS':'✏️ IR A LA TAREA'}
+function cargarProgreso(){const g=JSON.parse(localStorage.getItem('progresoModulo1')||'[]');document.querySelectorAll('.tema').forEach((t,i)=>t.checked=!!g[i]);contar();if(localStorage.getItem('tareaModulo1')==='aprobada'){btnExamen.disabled=false;btnExamen.innerText='📋 IR AL EXAMEN'}}
+function irATarea(){ocultarTodo();tarea.classList.remove('oculto');window.scrollTo(0,0)}
+function irAlExamen(){ocultarTodo();examen.classList.remove('oculto');window.scrollTo(0,0)}
+function volverAlApunte(){ocultarTodo();apunte.classList.remove('oculto');window.scrollTo(0,0)}
+function corregirTarea(){let n=0;if(t1.value==='1 amper')n++;if(t2.value==='10 amper')n++;if(t3.value==='110V')n++;if(t4.value==='0,05 amper')n++;if(t5.value==='10 amper')n++;if(n>=4){localStorage.setItem('tareaModulo1','aprobada');btnExamen.disabled=false;btnExamen.innerText='📋 IR AL EXAMEN';resultadoTarea.innerText='✅ Tarea aprobada '+n+'/5'}else resultadoTarea.innerText='❌ '+n+'/5'}
+function corregir(){const r=['Cortar','Multímetro','Ohm','5 amper','4,5 amper','Alterna','Protegerte','Chispas','Paralelo','La fase'];let n=0;for(let i=1;i<=10;i++)if(document.getElementById('p'+i).value.startsWith(r[i-1]))n++;resultado.innerText=n>=7?'🏆 ¡APROBADO! '+n+'/10':'❌ '+n+'/10'}
+function volver(){ocultarTodo();inicio.classList.remove('oculto');window.scrollTo(0,0)}
+cargarProgreso();
+</script>
+<button id="btnInscribirme" style="position:fixed !important;bottom:20px !important;right:20px !important;left:auto !important;width:auto !important;max-width:260px !important;z-index:9999 !important;background:#25D366 !important;color:rgb(12, 12, 12) !important;border:none !important;padding:14px 22px !important;border-radius:50px !important;font-size:16px !important;font-weight:bold !important;box-shadow:0 4px 12px rgba(0,0,0,.4) !important;cursor:pointer !important;display:block !important">
+  Quiero inscribirme
+</button>
+
+<div id="modalPago" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:white;border-radius:16px;padding:24px;max-width:360px;width:100%;text-align:center;font-family:sans-serif">
+    <h2 style="margin:0 0 8px">Inscripción</h2>
+    <p style="color:#555;margin:0 0 16px">Transferí al alias y mandame el comprobante por WhatsApp. Te paso tu código de acceso.</p>
+
+    <div style="background:#f3f4f6;border-radius:10px;padding:14px;font-size:18px;font-weight:bold;margin-bottom:12px">
+      el.cuervo.solitario2
+    </div>
+
+    <button onclick="copiarAlias()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#111827;color:white;font-size:16px;font-weight:bold;margin-bottom:10px;cursor:pointer">
+      Copiar alias
+    </button>
+
+    <a href="https://wa.me/5492216992027?text=Hola,%20ya%20transfer%C3%AD%20para%20el%20curso.%20Te%20mando%20el%20comprobante." target="_blank" style="display:block;width:100%;padding:13px;border-radius:10px;background:#25D366;color:white;font-size:16px;font-weight:bold;text-decoration:none;box-sizing:border-box;margin-bottom:10px">
+      Mandar comprobante por WhatsApp
+    </a>
+
+    <button onclick="document.getElementById('modalPago').style.display='none'" style="background:none;border:none;color:#6b7280;font-size:15px;cursor:pointer">
+      Cerrar
+    </button>
+  </div>
+</div>
+
+<script>
+document.getElementById('btnInscribirme').onclick = () => {
+  document.getElementById('modalPago').style.display = 'flex';
+};
+function copiarAlias() {
+  navigator.clipboard.writeText('el.cuervo.solitario2');
+  alert('Alias copiado: el.cuervo.solitario2');
+}
+</script>
+</body>
+</html>
